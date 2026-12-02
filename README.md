@@ -36,3 +36,24 @@ A vibrant and modern color palette was introduced in [constant.dart](file:///hom
 
 ### Enhancement 6: Wireframe Image Placeholder & Extended Dataset
 To replicate wireframe and production design specifications, a custom `WireframeImagePlaceholder` widget was implemented featuring a bordered box with diagonal cross lines (`X`) whenever a post specifies `Image = Yes` without a custom asset. Furthermore, the app has been populated with 10 detailed newsfeed posts and 20 realistic notifications with graduated timestamps ranging from "Just now" to "2 days ago".
+
+---
+
+## Lab Activity 3A: Layout Widgets
+
+This section covers the profile screen built with layout widgets (`Stack`, `Column`, `Row`, `Padding`, `TabBar`, `TabBarView`, `GridView`) for the Zoleta Social application.
+
+### Enhancement 1: Custom Profile Name with Asset and Network Images
+The profile name is customized to **Sana Natori**, shown in the header and on each profile post. The profile avatar and cover banner now use local asset images. `PostCard` still accepts network URLs, and when an image value is empty it falls back to a default `Icon(Icons.person)` avatar.
+
+### Enhancement 2: Customized Followers and Following Counts
+The profile header shows custom follower and following counts (`3K` followers and `500` following) in a `Row`, with bold numbers and lighter labels. Follow and Message buttons sit below them in a `Row`.
+
+### Enhancement 3: Reusable Newsfeed Card as Profile Posts
+The Posts tab reuses the `PostCard` widget from the newsfeed to build profile posts. Each post sets `hasImage: true` and an `imagePath` to show a Sana Natori figure image, so the same card serves both the wall and the profile.
+
+### Enhancement 4: About Tab
+The About tab is built with a `Padding` and `CustomText` block that describes Sana Natori: her nurse theme, her virtual sanatorium, her fans being called Sensee, and her YouTube debut on March 16, 2018.
+
+### Enhancement 5: Photos Tab with GridView
+The Photos tab uses `GridView.count` with two columns, 10 px spacing and padding. It shows three distinct figure images from the assets, with `BoxFit.cover` to keep each image filling its cell.

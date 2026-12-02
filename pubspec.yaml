@@ -25,6 +25,10 @@ flutter:
     - assets/images/sana_natori_1st_live.png
     - assets/images/sana_natori_profile.webp
     - assets/images/sara_hoshikawa_profile.jpeg
+    - assets/images/sana_figure_1.png
+    - assets/images/sana_figure_school.webp
+    - assets/images/sana_figure_nurse.jpg
+    - assets/images/sana_natori_cover.jpg
   fonts:
     - family: FredokaBold
       fonts:
