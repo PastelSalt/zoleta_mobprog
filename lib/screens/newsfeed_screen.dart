@@ -1,6 +1,25 @@
-import 'package:zoleta_mobprog/models/post_model.dart';
-import 'package:zoleta_mobprog/widget/newsfeed_card.dart';
+import 'package:zoleta_mobprog/widgets/post_card.dart';
 import 'package:material_ui/material_ui.dart';
+
+class PostModel {
+  final String userName;
+  final String postContent;
+  final String date;
+  final int numOfLikes;
+  final bool hasImage;
+  final String? imagePath;
+  final String? profileImagePath;
+
+  const PostModel({
+    required this.userName,
+    required this.postContent,
+    required this.date,
+    required this.numOfLikes,
+    this.hasImage = false,
+    this.imagePath,
+    this.profileImagePath,
+  });
+}
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -96,7 +115,7 @@ class NewsfeedScreen extends StatelessWidget {
       itemCount: posts.length,
       itemBuilder: (context, index) {
         final post = posts[index];
-        return NewsfeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           date: post.date,

@@ -1,8 +1,9 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:zoleta_mobprog/constant.dart';
+import 'package:zoleta_mobprog/constants.dart';
 import 'package:zoleta_mobprog/screens/newsfeed_screen.dart';
-import 'package:zoleta_mobprog/screens/notifications_screen.dart';
-import 'package:zoleta_mobprog/widget/custom_text.dart';
+import 'package:zoleta_mobprog/screens/notification_screen.dart';
+import 'package:zoleta_mobprog/screens/profile_screen.dart';
+import 'package:zoleta_mobprog/widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'Zoleta Social',
     'Friends',
     'Notifications',
-    'Menu',
+    'Profile',
   ];
 
   @override
@@ -49,15 +50,8 @@ class _HomeScreenState extends State<HomeScreen> {
               fontFamily: 'FredokaSemiCondensed',
             ),
           ),
-          const NotificationsScreen(),
-          Center(
-            child: CustomText(
-              text: 'Menu Screen',
-              fontSize: ScreenUtil().setSp(18),
-              color: fbDarkPrimary,
-              fontFamily: 'FredokaSemiCondensed',
-            ),
-          ),
+          const NotificationScreen(),
+          const ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -84,8 +78,8 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menu',
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: fbPrimary,

@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:zoleta_mobprog/screens/home_screen.dart';
 import 'package:zoleta_mobprog/screens/newsfeed_screen.dart';
+import 'package:zoleta_mobprog/screens/profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -24,6 +25,7 @@ class MainApp extends StatelessWidget {
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
+            "/profile": (context) => const ProfileScreen(),
           },
         );
       },

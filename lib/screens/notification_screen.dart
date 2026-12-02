@@ -1,10 +1,14 @@
-import 'package:zoleta_mobprog/constant.dart';
-import 'package:zoleta_mobprog/models/notification_model.dart';
-import 'package:zoleta_mobprog/widget/custom_text.dart';
+import 'package:zoleta_mobprog/widgets/custom_info.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NotificationsScreen extends StatelessWidget {
-  const NotificationsScreen({super.key});
+class NotificationModel {
+  final String text;
+  final String timestamp;
+  const NotificationModel({required this.text, required this.timestamp});
+}
+
+class NotificationScreen extends StatelessWidget {
+  const NotificationScreen({super.key});
 
   final List<NotificationModel> notifications = const [
     NotificationModel(text: 'Sara Hoshikawa liked your post.', timestamp: 'Just now'),
@@ -35,29 +39,9 @@ class NotificationsScreen extends StatelessWidget {
       itemCount: notifications.length,
       itemBuilder: (context, index) {
         final notif = notifications[index];
-        return ListTile(
-          leading: const CircleAvatar(
-            backgroundColor: fbLightPrimary,
-            child: Icon(Icons.person, color: fbDarkPrimary),
-          ),
-          title: CustomText(
-            text: notif.text,
-            fontSize: 14,
-            color: Colors.black87,
-            fontFamily: 'FredokaSemiCondensed',
-            fontWeight: FontWeight.w500,
-          ),
-          subtitle: CustomText(
-            text: notif.timestamp,
-            fontSize: 12,
-            color: Colors.grey,
-            fontFamily: 'FredokaSemiCondensed',
-          ),
-          trailing: IconButton(
-            icon: const Icon(Icons.more_horiz, size: 20),
-            onPressed: () {},
-          ),
-          onTap: () {},
+        return CustomInfo(
+          text: notif.text,
+          timestamp: notif.timestamp,
         );
       },
     );

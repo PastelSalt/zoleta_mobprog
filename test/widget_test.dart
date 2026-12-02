@@ -6,7 +6,7 @@ void main() {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MainApp());
 
-    // Verify that Facebook title is displayed.
-    expect(find.text('Facebook'), findsOneWidget);
+    // Verify that Zoleta Social title is displayed.
+    expect(find.text('Zoleta Social'), findsOneWidget);
   });
 }
