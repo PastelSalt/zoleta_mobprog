@@ -170,11 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     SizedBox(
                       height: ScreenUtil().setHeight(2000),
                       child: TabBarView(
-                        children: [
-                          _posts(),
-                          _about(),
-                          _photos(),
-                        ],
+                        children: [_posts(), _about(), _photos()],
                       ),
                     ),
                   ],
@@ -244,10 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       mainAxisSpacing: 10,
       crossAxisCount: 2,
       children: <Widget>[
-        Image.asset(
-          'assets/images/sana_figure_1.png',
-          fit: BoxFit.cover,
-        ),
+        Image.asset('assets/images/sana_figure_1.png', fit: BoxFit.cover),
         Container(
           padding: const EdgeInsets.all(8),
           color: Colors.teal[100],

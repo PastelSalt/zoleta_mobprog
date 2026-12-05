@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../constants.dart';
 import 'custom_text.dart';
 
 class CustomButton extends StatefulWidget {
@@ -23,9 +25,9 @@ class CustomButton extends StatefulWidget {
 class _CustomButtonState extends State<CustomButton> {
   @override
   Widget build(BuildContext context) {
-    widget.buttonType == widget.buttonType.toLowerCase();
+    final type = widget.buttonType.toLowerCase();
 
-    if (widget.buttonType == 'outlined') {
+    if (type == 'outlined') {
       return OutlinedButton(
         onPressed: widget.onPressed,
         style: OutlinedButton.styleFrom(
@@ -48,9 +50,10 @@ class _CustomButtonState extends State<CustomButton> {
       return ElevatedButton(
         onPressed: widget.onPressed,
         style: ElevatedButton.styleFrom(
+          backgroundColor: fbPrimary,
           padding: EdgeInsets.symmetric(
-            vertical: ScreenUtil().setHeight(30),
-            horizontal: ScreenUtil().setWidth(10),
+            vertical: ScreenUtil().setHeight(10),
+            horizontal: ScreenUtil().setWidth(30),
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
@@ -59,7 +62,7 @@ class _CustomButtonState extends State<CustomButton> {
         child: CustomText(
           text: widget.buttonName,
           fontSize: ScreenUtil().setSp(12),
-          color: widget.fontColor,
+          color: Colors.white,
         ),
       );
     }

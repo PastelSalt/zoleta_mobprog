@@ -57,3 +57,18 @@ The About tab is built with a `Padding` and `CustomText` block that describes Sa
 
 ### Enhancement 5: Photos Tab with GridView
 The Photos tab uses `GridView.count` with two columns, 10 px spacing and padding. It shows three distinct figure images from the assets, with `BoxFit.cover` to keep each image filling its cell.
+
+---
+
+## Lab Activity 4A: Screen Navigation & Post Detail View
+
+This section covers the implementation of item screen routing, detailed post views, interactive likes, and notification UI enhancements for the Zoleta Social application:
+
+### Enhancement 1: Clickable Post Cards
+The `PostCard` widget was made clickable by encapsulating its contents within an `InkWell` callback [same as the Notification]. Tapping any post card across the home newsfeed or profile wall triggers `Navigator.push` to navigate seamlessly to `DetailScreen`, passing the author name, post content, timestamp, like count, media URL, and avatar URL.
+
+### Enhancement 2: Dynamic Notification Icon and Structured Layout
+The `CustomInfo` widget was revised to render author profile images dynamically (`CircleAvatar` with `AssetImage` or `NetworkImage`) while gracefully falling back to a default `Icons.person` icon when no avatar image is supplied. Furthermore, post items display an inline author icon alongside `Posted: <post>` content, italic descriptions, and timestamps, matching wireframe design specifications.
+
+### Enhancement 3: Interactive Like Counter on Detail Screen
+The `DetailScreen` component was converted into a stateful widget (`StatefulWidget`) with local state management for interaction metrics. Tapping the Like button (`TextButton.icon`) dynamically toggles the liked state and increments the `_likesCount` in real time, updating the UI count label instantly (e.g. from 2000 to 2001).
